@@ -1,0 +1,13 @@
+{
+  "name": "cata-ofertas",
+  "version": "1.0.0",
+  "description": "Site e servidor da Cata Ofertas: vendemos o seu produto por você.",
+  "private": true,
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/start.js",
+    "senha-admin": "node --disable-warning=ExperimentalWarning server/senha-admin.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

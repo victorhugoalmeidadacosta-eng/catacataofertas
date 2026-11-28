@@ -1,0 +1,30 @@
+# Blueprint opcional do Render (plano GRATUITO). O jeito mais simples é criar o Web Service manualmente (veja o README).
+services:
+  - type: web
+    name: cata-ofertas
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/saude
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: COOKIE_SEGURO
+        value: "1"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: ADMIN_SENHA
+        sync: false
+      - key: WHATSAPP
+        sync: false
+      - key: S3_ENDPOINT
+        sync: false
+      - key: S3_BUCKET
+        sync: false
+      - key: S3_KEY_ID
+        sync: false
+      - key: S3_SECRET
+        sync: false
+      - key: S3_REGION
+        sync: false

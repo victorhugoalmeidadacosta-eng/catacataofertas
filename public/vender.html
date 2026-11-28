@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quero vender — Cata Ofertas</title>
+  <meta name="description" content="Envie os dados do seu produto e a Cata Ofertas fotografa, anuncia, divulga e negocia por você.">
+  <link rel="icon" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="container">
+      <a class="logo" href="index.html"><img src="images/logo.png" alt="Cata Ofertas"></a>
+      <nav>
+        <a class="extra" href="index.html#como">Como funciona</a>
+        <a class="extra" href="index.html#catalogo">Produtos</a>
+        <a class="extra" href="parcerias.html">Parcerias</a>
+        <a class="btn sec pequeno" id="linkEntrar" href="login.html">👤 Entrar</a>
+        <a class="btn" href="vender.html">Quero vender</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="pagina-hero">
+    <div class="container">
+      <div class="titulo-secao"><span>Quero vender</span></div>
+      <h1>Você envia o produto. <em>A gente vende.</em></h1>
+      <p>Preencha os dados abaixo. A Cata Ofertas cuida de todas as etapas, desde a fotografia até a negociação com os compradores.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:10px">
+    <div class="container">
+      <div class="duas-colunas">
+        <div>
+          <div class="titulo-secao"><span>O que fazemos por você</span><h2>Todas as etapas, do início ao fim</h2></div>
+          <ul class="checklist">
+            <li><span class="ok">✓</span><div><b>Fotografamos o produto</b><br>Você não precisa se preocupar em tirar boas fotos.</div></li>
+            <li><span class="ok">✓</span><div><b>Criamos um anúncio atrativo</b><br>Texto e apresentação pensados para chamar a atenção.</div></li>
+            <li><span class="ok">✓</span><div><b>Divulgamos</b><br>Seu produto chega até possíveis compradores.</div></li>
+            <li><span class="ok">✓</span><div><b>Negociamos por você</b><br>Nós conversamos com os interessados e conduzimos a negociação.</div></li>
+          </ul>
+          <p style="color:var(--muted);font-size:.85rem;margin-top:18px">Prático e acessível: você só precisa nos contar o que quer vender.</p>
+        </div>
+
+        <div class="caixa">
+          <div id="portaoLogin" class="oculto">
+            <h3>Entre para vender</h3>
+            <p class="nota-pequena">Para acompanhar o andamento e enviar as fotos do seu produto, você precisa de uma conta. É rápido: só nome, WhatsApp e senha.</p>
+            <a class="btn" href="login.html?voltar=vender.html">Entrar ou criar conta</a>
+          </div>
+          <div id="areaVender">
+          <h3>Dados do produto</h3>
+          <form id="formVender" class="form-grid">
+            <label class="campo">Produto que quer vender <input name="produto" placeholder="Ex.: Bicicleta aro 29" maxlength="120" required></label>
+            <div class="linha2">
+              <label class="campo">Categoria <select name="categoria" required></select></label>
+              <label class="campo">Estado <select name="estado" required></select></label>
+            </div>
+            <div class="linha2">
+              <label class="campo">Preço desejado (opcional) <input name="preco" placeholder="Ex.: 1.200,00" inputmode="decimal"></label>
+              <label class="campo">Cidade <input name="cidade" maxlength="80" required></label>
+            </div>
+            <label class="campo">Descrição (opcional) <textarea name="descricao" maxlength="1500" placeholder="Conte sobre o produto: tempo de uso, marca, defeitos, o que acompanha..."></textarea></label>
+
+            <div class="campo">
+              <span>Fotos do produto (<b id="fotosContador">0</b> de <span id="fotosMax">8</span>)</span>
+              <div class="fotos-grade" id="fotosPrev"></div>
+              <label class="foto-add-card" id="fotosAdd"><input type="file" id="fotosInput" accept="image/*" multiple hidden><span>📷<br>Adicionar fotos</span></label>
+              <small class="nota-pequena">Fotos de vários ângulos ajudam a vender mais rápido. Elas ficam visíveis só para você e para a equipe da Cata Ofertas.</small>
+              <div class="msg-erro" id="erroFotos"></div>
+            </div>
+
+            <div class="linha2">
+              <label class="campo">Seu nome <input name="nome" required autocomplete="name"></label>
+              <label class="campo">Seu WhatsApp <input name="whatsapp" placeholder="(11) 99999-9999" inputmode="tel" required></label>
+            </div>
+            <label class="campo">Código da parceira (opcional) <input name="parceira" placeholder="Ex.: MARIA123"></label>
+            <div class="msg-erro" id="erroVender"></div>
+            <button class="btn" type="submit">Enviar para a Cata Ofertas</button>
+          </form>
+
+          <div id="sucesso" class="sucesso oculto">
+            <h3>Recebemos seu pedido! 🎉</h3>
+            <p class="nota-pequena">Protocolo <strong id="protocolo"></strong>. Você acompanha o andamento na sua conta.</p>
+            <p id="progresso" class="nota-pequena"></p>
+            <div class="acoes" style="justify-content:center">
+              <button class="btn sec oculto" id="btnRetentar" type="button">Tentar enviar as fotos de novo</button>
+              <a class="btn verde" id="btnWhats" href="#" target="_blank" rel="noopener">Avisar no WhatsApp</a>
+              <a class="btn sec" href="login.html">Acompanhar na minha conta</a>
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container" style="max-width:820px">
+      <div class="titulo-secao"><span>Dúvidas</span><h2>Perguntas frequentes</h2></div>
+      <div class="faq">
+        <details><summary>Preciso tirar fotos ou escrever o anúncio?</summary><p>Não. A fotografia do produto e a criação do anúncio ficam por conta da Cata Ofertas.</p></details>
+        <details><summary>Quem conversa com os compradores?</summary><p>Nós. A divulgação e a negociação com possíveis compradores são feitas pela nossa equipe.</p></details>
+        <details><summary>Quanto custa para vender?</summary><p>As condições são combinadas com você pelo WhatsApp, depois que recebermos os dados do seu produto.</p></details>
+        <details><summary>Posso acompanhar o andamento?</summary><p>Sim. Crie uma conta (ou entre) e acompanhe cada etapa: recebido, fotografando, anunciado, negociando e vendido.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <footer class="rodape">
+    <div class="container">
+      <img src="images/logo.png" alt="Cata Ofertas">
+      <div class="rodape-links">
+        <a href="vender.html">Quero vender</a>
+        <a href="index.html#catalogo">Produtos</a>
+        <a href="parcerias.html">Parcerias</a>
+        <a href="login.html">Login do cliente</a>
+        <a href="parceira.html">Área da parceira</a>
+        <a href="admin.html">Login admin</a>
+        <a class="link-whats" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <small>© <span id="ano"></span> Cata Ofertas. Todos os direitos reservados.</small>
+    </div>
+  </footer>
+  <a class="whats-flutuante link-whats" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">💬 <span>Fale conosco</span></a>
+
+  <script src="/config.js"></script>
+  <script src="data.js"></script>
+  <script src="api.js"></script>
+  <script src="vender.js"></script>
+</body>
+</html>

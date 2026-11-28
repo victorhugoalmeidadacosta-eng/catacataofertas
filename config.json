@@ -1,0 +1,10 @@
+{
+  "nomeLoja": "Cata Ofertas",
+  "whatsapp": "5511999999999",
+  "comissaoPercentual": 5,
+  "diasValidadeIndicacao": 30,
+  "porta": 3000,
+  "host": "127.0.0.1",
+  "maxFotosPorPedido": 8,
+  "cookieSeguro": false
+}

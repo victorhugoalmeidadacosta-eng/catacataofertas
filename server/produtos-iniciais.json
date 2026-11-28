@@ -1,0 +1,112 @@
+[
+  {
+    "nome": "Máquina de lavar Samsung",
+    "categoria": "Eletrodomésticos",
+    "preco": 1400,
+    "estado": "Seminovo",
+    "emoji": "🧺",
+    "foto": "images/ofertas/maquina-lavar.jpg",
+    "status": "disponivel",
+    "descricao": "Máquina de lavar roupa de abertura frontal, na cor branca.",
+    "ordem": 1
+  },
+  {
+    "nome": "Sofá de canto",
+    "categoria": "Casa e móveis",
+    "preco": 1800,
+    "estado": "Usado",
+    "emoji": "🛋️",
+    "foto": "images/ofertas/sofa-canto.jpg",
+    "status": "disponivel",
+    "descricao": "Sofá de canto em tecido bege.",
+    "ordem": 2
+  },
+  {
+    "nome": "Mesa de sinuca",
+    "categoria": "Lazer e viagem",
+    "preco": 350,
+    "estado": "Seminovo",
+    "emoji": "🎱",
+    "foto": "images/ofertas/mesa-sinuca.jpg",
+    "status": "disponivel",
+    "descricao": "Mesa de sinuca compacta com pés de madeira, tacos e bolas.",
+    "ordem": 3
+  },
+  {
+    "nome": "Conjunto de malas de viagem",
+    "categoria": "Lazer e viagem",
+    "preco": 480,
+    "estado": "Seminovo",
+    "emoji": "🧳",
+    "foto": "images/ofertas/malas-viagem.jpg",
+    "status": "disponivel",
+    "descricao": "Duas malas rígidas com rodinhas e alça retrátil, cor champanhe.",
+    "ordem": 4
+  },
+  {
+    "nome": "Xbox One com Kinect e controle",
+    "categoria": "Eletrônicos e games",
+    "preco": 1100,
+    "estado": "Usado",
+    "emoji": "🎮",
+    "foto": "images/ofertas/xbox-one.jpg",
+    "status": "disponivel",
+    "descricao": "Console Xbox One com sensor Kinect e controle.",
+    "ordem": 5
+  },
+  {
+    "nome": "Fogão 4 bocas retrô amarelo",
+    "categoria": "Eletrodomésticos",
+    "preco": 900,
+    "estado": "Seminovo",
+    "emoji": "🍳",
+    "foto": "images/ofertas/fogao-retro.jpg",
+    "status": "disponivel",
+    "descricao": "Fogão de 4 bocas com forno e abas laterais, na cor amarela.",
+    "ordem": 6
+  },
+  {
+    "nome": "Setup gamer: monitor curvo, teclado e mouse",
+    "categoria": "Eletrônicos e games",
+    "preco": 3200,
+    "estado": "Seminovo",
+    "emoji": "🖥️",
+    "foto": "images/ofertas/setup-gamer.jpg",
+    "status": "disponivel",
+    "descricao": "Monitor curvo, teclado mecânico, mouse, mousepad grande e caixa de som.",
+    "ordem": 7
+  },
+  {
+    "nome": "Moto vermelha",
+    "categoria": "Veículos",
+    "preco": 12500,
+    "estado": "Usado",
+    "emoji": "🏍️",
+    "foto": "images/ofertas/moto-vermelha.jpg",
+    "status": "disponivel",
+    "descricao": "Moto vermelha com detalhes em azul. Fale com a gente para ver documentação e quilometragem.",
+    "ordem": 8
+  },
+  {
+    "nome": "Trompete com estojo",
+    "categoria": "Instrumentos musicais",
+    "preco": 1500,
+    "estado": "Usado",
+    "emoji": "🎺",
+    "foto": "images/ofertas/trompete.jpg",
+    "status": "disponivel",
+    "descricao": "Trompete dourado com estojo.",
+    "ordem": 9
+  },
+  {
+    "nome": "Smartphone com capinha",
+    "categoria": "Eletrônicos e games",
+    "preco": 1600,
+    "estado": "Seminovo",
+    "emoji": "📱",
+    "foto": "images/ofertas/smartphone.jpg",
+    "status": "disponivel",
+    "descricao": "Smartphone com capinha branca.",
+    "ordem": 10
+  }
+]
