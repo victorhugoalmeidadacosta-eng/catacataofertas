@@ -39,6 +39,8 @@ function mostrarConta(dados) {
   conta = dados;
   telaAuth.classList.add("oculto");
   telaConta.classList.remove("oculto");
+  document.getElementById("areaConta").classList.remove("oculto");
+  iniciarComum(); // atualiza o nome no topo
   document.getElementById("boasVindas").textContent = `Olá, ${dados.cliente.nome.split(" ")[0]}!`;
 
   document.getElementById("listaVendas").innerHTML = dados.solicitacoes.length
@@ -80,6 +82,7 @@ formCriar.addEventListener("submit", async e => {
 
 document.getElementById("btnSair").addEventListener("click", async () => {
   try { await api("/api/clientes/sair", { metodo: "POST" }); } catch { /* ignora */ }
+  iniciarComum();
   location.href = "login.html";
 });
 

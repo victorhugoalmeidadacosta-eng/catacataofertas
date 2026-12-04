@@ -10,6 +10,7 @@ let produtos = [];
 
 function mostrarLogin(mensagem = "") {
   telaAdmin.classList.add("oculto");
+  document.getElementById("areaAdmin").classList.add("oculto");
   telaLogin.classList.remove("oculto");
   erroAdmin.textContent = mensagem;
 }
@@ -23,6 +24,8 @@ async function chamar(caminho, opcoes) {
 async function entrar() {
   telaLogin.classList.add("oculto");
   telaAdmin.classList.remove("oculto");
+  document.getElementById("areaAdmin").classList.remove("oculto");
+  iniciarComum();
   await recarregarTudo();
 }
 

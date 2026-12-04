@@ -8,30 +8,56 @@
   <link rel="icon" href="images/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="tema.js"></script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topo">
     <div class="container">
       <a class="logo" href="index.html"><img src="images/logo.png" alt="Cata Ofertas"><span style="margin-left:10px;color:#9ca3af;font-weight:600">Admin</span></a>
-      <nav><a href="index.html">Site</a><a href="parcerias.html">Parcerias</a><a class="btn sec pequeno" href="login.html">👤 Entrar</a></nav>
+      <nav><a href="index.html">Site</a><a href="parcerias.html">Parcerias</a><a class="btn sec pequeno" id="linkEntrar" href="login.html">👤 Entrar</a></nav>
     </div>
   </header>
 
-  <section class="pagina-topo">
+  <main id="telaLogin" class="auth-pagina admin">
+    <aside class="auth-marca">
+      <a class="auth-voltar" href="index.html">← Voltar ao site</a>
+      <div class="auth-marca-corpo">
+        <span class="auth-selo vermelho">🔐 Acesso restrito</span>
+        <h1>Painel <em>administrativo</em></h1>
+        <p>Gerencie pedidos de venda, fotos dos clientes, ofertas do site e comissões das parceiras.</p>
+        <ul class="auth-lista">
+          <li><span>📦</span><div><strong>Pedidos e fotos</strong><small>Veja a situação de cada produto</small></div></li>
+          <li><span>🛒</span><div><strong>Ofertas do site</strong><small>Anuncie, edite preços e fotos reais</small></div></li>
+          <li><span>💸</span><div><strong>Comissões</strong><small>Controle o que já foi pago às parceiras</small></div></li>
+        </ul>
+      </div>
+      <small class="auth-rodape-marca">© Cata Ofertas</small>
+    </aside>
+
+    <div class="auth-lado">
+      <div class="auth-cartao">
+        <div class="auth-cadeado" aria-hidden="true">🔐</div>
+        <h2>Entrar como administrador</h2>
+        <p class="auth-sub">Esta área é exclusiva da equipe Cata Ofertas.</p>
+        <form id="formAdmin" class="form-grid">
+          <label class="campo">Usuário
+            <span class="entrada"><i aria-hidden="true">👤</i><input id="usuario" placeholder="Seu usuário" required autocomplete="username" autofocus></span>
+          </label>
+          <label class="campo">Senha do administrador
+            <span class="entrada"><i aria-hidden="true">🔒</i><input type="password" id="senha" placeholder="Digite a senha" required autocomplete="current-password" ><button type="button" class="ver-senha" data-ver aria-label="Mostrar senha">👁</button></span></label>
+          <div class="msg-erro" id="erroAdmin"></div>
+          <button class="btn grande" type="submit">Acessar painel</button>
+        </form>
+        <p class="auth-dica">Esqueceu a senha? No computador onde o site roda, use <code>npm run senha-admin</code>.</p>
+        <div class="auth-outros"><a href="login.html"><span>👤</span> Sou cliente</a><a href="parceira.html"><span>🤝</span> Sou parceira</a></div>
+      </div>
+    </div>
+  </main>
+
+  <section class="pagina-topo oculto" id="areaAdmin">
     <div class="container" style="max-width:1100px">
       <div class="titulo-secao"><span>Área restrita</span><h2>Painel administrativo</h2></div>
-
-      <div id="telaLogin" class="caixa" style="max-width:380px">
-        <h3>Acesso administrativo</h3>
-        <form id="formAdmin" class="form-grid">
-          <label class="campo">Usuário <input id="usuario" required autocomplete="username"></label>
-          <label class="campo">Senha <input type="password" id="senha" required autocomplete="current-password"></label>
-          <div class="msg-erro" id="erroAdmin"></div>
-          <button class="btn" type="submit">Entrar</button>
-        </form>
-      </div>
 
       <div id="telaAdmin" class="oculto">
         <div class="painel-grid">
@@ -113,6 +139,7 @@
   <script src="/config.js"></script>
   <script src="data.js"></script>
   <script src="api.js"></script>
+  <script src="auth-ui.js"></script>
   <script src="admin.js"></script>
 </body>
 </html>

@@ -8,7 +8,7 @@
   <link rel="icon" href="images/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="tema.js"></script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -25,38 +25,64 @@
     </div>
   </header>
 
-  <section class="pagina-topo">
-    <div class="container" style="max-width:760px">
-      <div class="titulo-secao"><span>Área do cliente</span><h2>Minha conta</h2></div>
+  <main id="telaAuth" class="auth-pagina">
+    <aside class="auth-marca">
+      <a class="auth-voltar" href="index.html">← Voltar ao site</a>
+      <div class="auth-marca-corpo">
+        <span class="auth-selo">Área do cliente</span>
+        <h1>Venda sem <em>complicação</em></h1>
+        <p>Entre na sua conta para enviar seu produto, anexar fotos e acompanhar cada etapa da venda.</p>
+        <ul class="auth-lista">
+          <li><span>📸</span><div><strong>Fotografamos para você</strong><small>E você ainda pode enviar as suas fotos</small></div></li>
+          <li><span>📢</span><div><strong>Anunciamos e divulgamos</strong><small>Seu produto aparece para quem quer comprar</small></div></li>
+          <li><span>🤝</span><div><strong>Negociamos por você</strong><small>Você acompanha tudo em tempo real</small></div></li>
+        </ul>
+      </div>
+      <small class="auth-rodape-marca">© Cata Ofertas</small>
+    </aside>
 
-      <div id="avisoVoltar" class="aviso oculto">Entre ou crie sua conta para continuar.</div>
+    <div class="auth-lado">
+      <div class="auth-cartao">
+        <div id="avisoVoltar" class="aviso oculto">Entre ou crie sua conta para continuar.</div>
+        <h2>Bem-vindo(a) 👋</h2>
+        <p class="auth-sub">Acesse sua conta ou crie uma em menos de um minuto.</p>
 
-      <div id="telaAuth" class="caixa" style="max-width:520px">
         <div class="abas">
           <button class="aba ativa" data-aba="entrar" type="button">Entrar</button>
           <button class="aba" data-aba="criar" type="button">Criar conta</button>
         </div>
 
         <form id="formEntrar" class="form-grid">
-          <label class="campo">WhatsApp <input name="whatsapp" placeholder="(11) 99999-9999" inputmode="tel" required autocomplete="username"></label>
-          <label class="campo">Senha <input name="senha" type="password" required autocomplete="current-password"></label>
+          <label class="campo">WhatsApp
+            <span class="entrada"><i aria-hidden="true">📱</i><input name="whatsapp" placeholder="(11) 99999-9999" inputmode="tel" required autocomplete="username" data-mascara-whats></span></label>
+          <label class="campo">Senha
+            <span class="entrada"><i aria-hidden="true">🔒</i><input name="senha" type="password" placeholder="Sua senha" required autocomplete="current-password"><button type="button" class="ver-senha" data-ver aria-label="Mostrar senha">👁</button></span></label>
           <div class="msg-erro" id="erroEntrar"></div>
-          <button class="btn" type="submit">Entrar</button>
+          <button class="btn grande" type="submit">Entrar</button>
         </form>
 
         <form id="formCriar" class="form-grid oculto">
-          <label class="campo">Nome <input name="nome" required autocomplete="name"></label>
-          <label class="campo">WhatsApp <input name="whatsapp" placeholder="(11) 99999-9999" inputmode="tel" required autocomplete="username"></label>
-          <label class="campo">Senha (mín. 6 caracteres) <input name="senha" type="password" minlength="6" required autocomplete="new-password"></label>
+          <label class="campo">Nome completo
+            <span class="entrada"><i aria-hidden="true">👤</i><input name="nome" placeholder="Seu nome" required autocomplete="name"></span></label>
+          <label class="campo">WhatsApp
+            <span class="entrada"><i aria-hidden="true">📱</i><input name="whatsapp" placeholder="(11) 99999-9999" inputmode="tel" required autocomplete="username" data-mascara-whats></span></label>
+          <label class="campo">Senha <small>(mínimo 6 caracteres)</small>
+            <span class="entrada"><i aria-hidden="true">🔒</i><input name="senha" type="password" placeholder="Crie uma senha" minlength="6" required autocomplete="new-password"><button type="button" class="ver-senha" data-ver aria-label="Mostrar senha">👁</button></span></label>
           <div class="msg-erro" id="erroCriar"></div>
-          <button class="btn" type="submit">Criar minha conta</button>
+          <button class="btn grande" type="submit">Criar minha conta</button>
         </form>
 
-        <div class="links-auth">
-          <span>É parceira? <a href="parceira.html">Entrar na área da parceira →</a></span>
-          <span>É administrador? <a href="admin.html">Entrar no painel admin →</a></span>
+        <div class="auth-outros">
+          <a href="parceira.html"><span>🤝</span> Sou parceira</a>
+          <a href="admin.html"><span>🔐</span> Sou administrador</a>
         </div>
       </div>
+    </div>
+  </main>
+
+  <section class="pagina-topo oculto" id="areaConta">
+    <div class="container" style="max-width:760px">
+      <div class="titulo-secao"><span>Área do cliente</span><h2>Minha conta</h2></div>
 
       <div id="telaConta" class="oculto">
         <div class="caixa">
@@ -106,6 +132,7 @@
   <script src="/config.js"></script>
   <script src="data.js"></script>
   <script src="api.js"></script>
+  <script src="auth-ui.js"></script>
   <script src="login.js"></script>
 </body>
 </html>

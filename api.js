@@ -115,12 +115,19 @@ async function iniciarComum() {
     a.href = linkWhats(CONFIG.whatsapp, "Olá! Vim pelo site da Cata Ofertas.");
   });
   const botao = document.getElementById("linkEntrar");
-  if (botao) {
-    try {
-      const r = await api("/api/clientes/sessao");
-      if (r.cliente) botao.textContent = "👤 " + r.cliente.nome.split(" ")[0];
-      return r.cliente;
-    } catch { /* servidor desligado: mantém "Entrar" */ }
-  }
-  return null;
+  let cliente = null;
+  try {
+    const r = await api("/api/clientes/sessao");
+    if (r.cliente) {
+      cliente = r.cliente;
+      if (botao) { botao.textContent = "👤 " + cliente.nome.split(" ")[0]; botao.href = "login.html"; botao.title = "Minha conta"; }
+    } else {
+      const a = await api("/api/admin/eu");
+      if (a.admin && botao) { botao.textContent = "🛡️ " + a.usuario.charAt(0).toUpperCase() + a.usuario.slice(1); botao.href = "admin.html"; botao.title = "Abrir o painel administrativo"; }
+      else if (botao) { botao.textContent = "👤 Entrar"; botao.href = "login.html"; botao.title = ""; }
+    }
+  } catch { /* servidor desligado: mantém "Entrar" */ }
+  return cliente;
 }
+// Ao voltar para a página pelo botão "voltar" do navegador, atualiza o nome no topo.
+window.addEventListener("pageshow", e => { if (e.persisted) iniciarComum(); });
